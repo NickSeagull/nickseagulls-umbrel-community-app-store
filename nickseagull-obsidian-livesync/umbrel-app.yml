@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nickseagull-obsidian-livesync
 name: Obsidian LiveSync CouchDB
 category: files
-version: "1.0.3"
+version: "1.0.3-1"
 tagline: Sync Obsidian vaults with your own CouchDB
 description: >-
   CouchDB configured by oleduc for the Obsidian Self-hosted LiveSync plugin.
@@ -24,7 +24,9 @@ gallery: []
 defaultUsername: admin
 defaultPassword: ""
 deterministicPassword: true
-releaseNotes: Initial package of oleduc's CouchDB 3.5.1-based LiveSync image 1.0.3.
+releaseNotes: >-
+  Umbrel packaging revision 1.0.3-1 sets one replica for single-node
+  CouchDB; the pinned upstream image remains 1.0.3.
 dependencies: []
 storage:
   dataRoot: data

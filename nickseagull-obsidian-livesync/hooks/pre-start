@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="${APP_DATA_DIR:-$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")}" 
+DATA_DIR="${APP_DATA_ROOT:-${APP_DIR}/data}"
+
+# Updates do not copy data/ scaffolding over existing app state.
+# Give pre-1.0.3-1 installs the one-node replica setting on restart.
+mkdir -p "${DATA_DIR}/config"
+if [[ ! -e "${DATA_DIR}/config/20-single-node.ini" ]]; then
+  printf '[cluster]\nn = 1\n' > "${DATA_DIR}/config/20-single-node.ini"
+fi
