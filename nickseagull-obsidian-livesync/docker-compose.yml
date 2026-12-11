@@ -1,0 +1,18 @@
+services:
+  server:
+    image: docker.io/oleduc/docker-obsidian-livesync-couchdb:1.0.3@sha256:08a65821f0b6ff269bd1d9715ad1940600b89a9029887031f1dbb96ac694c7de
+    restart: on-failure
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: ${APP_PASSWORD}
+      COUCHDB_SECRET: ${APP_SEED}
+    volumes:
+      - ${APP_DATA_DIR}/data/couchdb:/opt/couchdb/data
+      - ${APP_DATA_DIR}/data/config:/opt/couchdb/etc/local.d
+  app_proxy:
+    environment:
+      APP_HOST: nickseagull-obsidian-livesync_server_1
+      APP_PORT: 5984
+      # LiveSync's HTTP client cannot present an Umbrel browser session.
+      # CouchDB itself requires the generated admin password.
+      PROXY_AUTH_ADD: "false"
