@@ -1,0 +1,30 @@
+manifestVersion: 1
+id: nickseagull-obsidian-livesync
+name: Obsidian LiveSync CouchDB
+category: files
+version: "1.0.3"
+tagline: Sync Obsidian vaults with your own CouchDB
+description: >-
+  CouchDB configured by oleduc for the Obsidian Self-hosted LiveSync plugin.
+  Open Fauxton to create a database and manage it; enter the displayed admin
+  credentials and the Umbrel URL in the plugin on each device. The CouchDB
+  HTTP endpoint is accessible without Umbrel session cookies so the Obsidian
+  plugin can connect; CouchDB still requires its own credentials. Use HTTPS
+  through a trusted reverse proxy for sync outside your private network.
+developer: oleduc
+website: https://github.com/oleduc/docker-obsidian-livesync-couchdb
+repo: https://github.com/oleduc/docker-obsidian-livesync-couchdb
+support: https://github.com/oleduc/docker-obsidian-livesync-couchdb/issues
+submitter: NickSeagull
+submission: https://github.com/NickSeagull/nickseagulls-umbrel-community-app-store/pulls
+port: 15984
+path: /_utils/
+icon: https://raw.githubusercontent.com/NickSeagull/nickseagulls-umbrel-community-app-store/master/nickseagull-obsidian-livesync/icon.svg
+gallery: []
+defaultUsername: admin
+defaultPassword: ""
+deterministicPassword: true
+releaseNotes: Initial package of oleduc's CouchDB 3.5.1-based LiveSync image 1.0.3.
+dependencies: []
+storage:
+  dataRoot: data
